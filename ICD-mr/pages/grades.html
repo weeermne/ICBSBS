@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Журнал оценок - ICB by Adiyar</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/journal.css">
+    <link rel="stylesheet" href="../css/grades.css">
+    <script src="../js/header.js"></script>
+    <script src="../js/data.js"></script>
+</head>
+
+<body class="journal-page grades-page theme-dark" data-role="student" data-page="grades">
+    <aside class="sidebar"></aside>
+
+    <button class="mobile-burger-btn" id="mobileBurgerBtn" aria-label="Открыть меню" style="display: none;">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay" style="display: none;"></div>
+
+    <main class="main-content">
+        <header class="content-header">
+            <div class="header-left">
+                <div class="date-info">
+                    <div class="date">Журнал оценок</div>
+                    <div class="day">Осень 2025 — IT-специализация</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-row">
+            <div class="card stat-card">
+                <div class="stat-label">GPA</div>
+                <div class="stat-gpa-value" id="overallGpa">—</div>
+            </div>
+            <div class="card stat-card stat-card--letter">
+                <div class="stat-label">Оценка</div>
+                <span class="grade-badge excellent" id="gpaLetterBadge">—</span>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-label">Средний балл</div>
+                <div class="stat-value" id="avgScore">—</div>
+                <div class="stat-score-bar">
+                    <div class="stat-score-fill" id="avgScoreFill"></div>
+                </div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-label">Лучшая дисциплина</div>
+                <div class="stat-value stat-value--subject" id="bestSubject">—</div>
+                <div class="stat-sub" id="bestSubjectScore">—</div>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-label">Всего оценок</div>
+                <div class="stat-value" id="totalGrades">—</div>
+                <div class="stat-sub">за семестр</div>
+            </div>
+        </div>
+
+        <div class="card grades-table-card">
+            <div class="card-header grades-card-header">
+                <h3 class="card-title">Все оценки</h3>
+                <div class="grades-filters">
+                    <select class="card-select" id="subjectFilter">
+                        <option value="">Все дисциплины</option>
+                    </select>
+                    <select class="card-select" id="typeFilter">
+                        <option value="">Все типы</option>
+                        <option value="lab">Лаб. работа</option>
+                        <option value="project">Проект</option>
+                        <option value="test">Тест</option>
+                        <option value="exam">Экзамен</option>
+                        <option value="homework">Домашнее задание</option>
+                        <option value="midterm">Промежуточный</option>
+                    </select>
+                </div>
+                <span class="card-badge" id="gradesCount">54 записи</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="grades-table">
+                    <thead>
+                        <tr>
+                            <th>Дисциплина</th>
+                            <th>Задание / Проект</th>
+                            <th>Тип</th>
+                            <th>Дата</th>
+                            <th>Баллы</th>
+                            <th>Оценка</th>
+                            <th>GPA</th>
+                            <th>Традиц.</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gradesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">По дисциплинам</h3>
+                <div class="card-subtitle">Средний балл за семестр</div>
+            </div>
+            <div class="subjects-grid" id="subjectsGrid"></div>
+        </div>
+    </main>
+
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/grades.js"></script>
+</body>
+
+</html>

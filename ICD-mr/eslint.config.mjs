@@ -1,0 +1,38 @@
+export default [
+  {
+    languageOptions: {
+      ecmaVersion: 2021,
+      globals: {
+        window: "readonly",
+        document: "readonly",
+        localStorage: "readonly",
+        console: "readonly",
+        alert: "readonly",
+        confirm: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly",
+        setInterval: "readonly",
+        clearInterval: "readonly",
+        Blob: "readonly",
+        URL: "readonly",
+        Intl: "readonly",
+        Dexie: "readonly",
+        fetch: "readonly",
+        Date: "readonly",
+        Math: "readonly",
+        parseInt: "readonly",
+        parseFloat: "readonly",
+        isNaN: "readonly",
+        Array: "readonly",
+        String: "readonly",
+        Number: "readonly",
+        Object: "readonly",
+      },
+    },
+    rules: {
+      "no-unused-vars": "error",
+      "no-unreachable": "error",
+      "no-undef": "error",
+    },
+  },
+];

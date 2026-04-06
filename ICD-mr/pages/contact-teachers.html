@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Связь с преподавателями - ICB by Adiyar</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/journal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/air-datepicker@3/air-datepicker.css">
+    <link rel="stylesheet" href="../css/contact-teachers.css">
+    <script src="../js/header.js"></script>
+    <script src="../js/data.js"></script>
+</head>
+<body class="journal-page contact-page theme-dark" data-role="student" data-page="contact-teachers">
+    <aside class="sidebar"></aside>
+
+    <button class="mobile-burger-btn" id="mobileBurgerBtn" aria-label="Открыть меню" style="display: none;">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay" style="display: none;"></div>
+
+    <main class="main-content">
+        <div class="page-heading">
+            <h1>Связь с преподавателями</h1>
+            <p>Выберите преподавателя и запишитесь на онлайн-консультацию</p>
+        </div>
+
+        <div class="teachers-grid" id="teachersGrid"></div>
+    </main>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="booking-modal-content">
+            <div class="booking-modal-header">
+                <div class="booking-modal-avatar">
+                    <img id="modalTeacherAvatar" src="" alt="">
+                </div>
+                <div class="booking-modal-title">
+                    <h3 id="modalTeacherName"></h3>
+                    <div class="booking-subjects" id="modalTeacherSubjects"></div>
+                </div>
+                <button class="booking-modal-close" id="closeBookingModal" aria-label="Закрыть">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="booking-modal-body">
+                <div>
+                    <div class="booking-section-label">Дата</div>
+                    <div id="calPicker"></div>
+                </div>
+
+                <div>
+                    <div class="booking-section-label">Доступное время (8:00 – 17:00)</div>
+                    <div class="slot-grid" id="slotGrid"></div>
+                </div>
+
+                <div id="platformSection" hidden>
+                    <div class="booking-section-label">Платформа</div>
+                    <div class="platform-grid" id="platformGrid"></div>
+                </div>
+            </div>
+
+            <div class="booking-footer">
+                <button class="confirm-btn" id="confirmBookingBtn" disabled>Записаться</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3/air-datepicker.js"></script>
+    <script src="../js/sidebar.js"></script>
+    <script src="../js/contact-teachers.js"></script>
+</body>
+</html>

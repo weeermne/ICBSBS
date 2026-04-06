@@ -1,0 +1,582 @@
+.contact-page .main-content {
+    padding: calc(var(--header-height) + 32px) 32px 48px calc(280px + 32px);
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.page-heading p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* ── Teacher grid ── */
+.teachers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* ── Teacher card ── */
+.teacher-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px 20px;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.teacher-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+    box-shadow: 0 8px 28px rgba(108, 79, 255, 0.16);
+}
+
+body.theme-light .teacher-card:hover {
+    box-shadow: 0 8px 28px rgba(108, 79, 255, 0.12);
+}
+
+.teacher-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.teacher-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* info block grows → pushes book-btn to bottom */
+.teacher-info {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.teacher-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+}
+
+/* always rendered, empty when no email — keeps card height consistent */
+.teacher-email {
+    font-size: 12px;
+    color: var(--text-muted);
+    min-height: 1.4em;
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+.teacher-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+
+.subject-chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(108, 79, 255, 0.14);
+    color: var(--purple-light);
+    border: 1px solid rgba(108, 79, 255, 0.22);
+}
+
+body.theme-light .subject-chip {
+    background: rgba(108, 79, 255, 0.10);
+    color: var(--accent);
+    border-color: rgba(108, 79, 255, 0.28);
+}
+
+.teacher-platforms {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.platform-icon-small {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.platform-icon-small svg {
+    width: 15px;
+    height: 15px;
+}
+
+.platform-icon-small.whatsapp { background: rgba(37, 211, 102, 0.16); color: #25d366; }
+.platform-icon-small.teams    { background: rgba(98,  100, 167, 0.16); color: #6264a7; }
+.platform-icon-small.zoom     { background: rgba(45,  140, 255, 0.16); color: #2d8cff; }
+
+body.theme-light .platform-icon-small.whatsapp { background: rgba(37, 211, 102, 0.14); }
+body.theme-light .platform-icon-small.teams    { background: rgba(98, 100, 167, 0.13); }
+body.theme-light .platform-icon-small.zoom     { background: rgba(45, 140, 255, 0.13); }
+
+.book-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(108, 79, 255, 0.3);
+    background: rgba(108, 79, 255, 0.12);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+    flex-shrink: 0;
+}
+
+.book-btn:hover {
+    background: rgba(108, 79, 255, 0.22);
+    border-color: rgba(108, 79, 255, 0.5);
+}
+
+body.theme-light .book-btn {
+    background: rgba(108, 79, 255, 0.08);
+    border-color: rgba(108, 79, 255, 0.25);
+    color: #3b1fa8;
+}
+
+body.theme-light .book-btn:hover {
+    background: rgba(108, 79, 255, 0.15);
+    border-color: rgba(108, 79, 255, 0.45);
+}
+
+/* ── Booking Modal ── */
+.booking-modal-content {
+    background: var(--modal-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0;
+    width: min(540px, calc(100vw - 32px));
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.booking-modal-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--modal-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.booking-modal-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.booking-modal-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.booking-modal-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-modal-title h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.booking-modal-title .booking-subjects {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.booking-modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s, background 0.15s;
+    flex-shrink: 0;
+}
+
+.booking-modal-close:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+}
+
+.booking-modal-close svg { width: 18px; height: 18px; }
+
+.booking-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.booking-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 10px;
+}
+
+/* ── Air Datepicker overrides ── */
+#calPicker .air-datepicker {
+    --adp-font-size: 13px;
+    --adp-width: 100%;
+    --adp-color: var(--text);
+    --adp-color-secondary: var(--text-muted);
+    --adp-color-current-date: var(--accent);
+    --adp-color-disabled: var(--text-muted);
+    --adp-color-other-month: transparent;
+    --adp-background-color: var(--surface);
+    --adp-background-color-hover: rgba(108, 79, 255, 0.10);
+    --adp-background-color-active: rgba(108, 79, 255, 0.18);
+    --adp-background-color-selected: var(--accent);
+    --adp-border-color: var(--border);
+    --adp-border-color-inner: var(--border);
+    --adp-border-radius: 12px;
+    --adp-nav-chevron-color: var(--text-muted);
+    --adp-nav-color-secondary: var(--text);
+    --adp-day-name-color: var(--text-muted);
+    --adp-day-cell-height: 36px;
+    --adp-transition-duration: 0.15s;
+    border: 1px solid var(--border);
+    box-shadow: none;
+    width: 100%;
+}
+
+#calPicker .air-datepicker--cell.-sunday- {
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+#calPicker .air-datepicker--cell.-selected- {
+    color: var(--white);
+    font-weight: 600;
+}
+
+#calPicker .air-datepicker--cell.-current- {
+    font-weight: 700;
+}
+
+#calPicker .air-datepicker-nav--title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+}
+
+#calPicker .air-datepicker-nav--action svg path {
+    stroke: var(--text-muted);
+}
+
+/* ── Slot grid ── */
+.slot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+    gap: 8px;
+}
+
+.slot-btn {
+    padding: 10px 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+}
+
+.slot-btn:hover:not(:disabled) {
+    border-color: rgba(108, 79, 255, 0.5);
+    background: rgba(108, 79, 255, 0.10);
+}
+
+.slot-btn.selected {
+    border-color: var(--accent);
+    background: rgba(108, 79, 255, 0.20);
+    box-shadow: 0 0 0 2px rgba(108, 79, 255, 0.28);
+}
+
+.slot-btn:disabled {
+    cursor: not-allowed;
+}
+
+.slot-btn.past {
+    opacity: 0.32;
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.slot-btn.taken {
+    background: rgba(239, 68, 68, 0.07);
+    border-color: rgba(239, 68, 68, 0.28);
+    color: var(--color-danger);
+    opacity: 0.65;
+    cursor: not-allowed;
+    font-size: 11px;
+}
+
+.slot-btn.taken::after {
+    content: 'занято';
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    opacity: 0.75;
+    margin-top: 1px;
+    letter-spacing: 0.03em;
+}
+
+body.theme-light .slot-btn.taken {
+    background: rgba(239, 68, 68, 0.06);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* ── Platform picker ── */
+.platform-section {
+    animation: fadeUp 0.2s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.platform-grid {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.platform-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex: 1;
+    min-width: 110px;
+    justify-content: center;
+}
+
+.platform-btn:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+}
+
+.platform-btn.selected {
+    border-color: var(--accent);
+    background: rgba(108, 79, 255, 0.14);
+    box-shadow: 0 0 0 2px rgba(108, 79, 255, 0.22);
+}
+
+.platform-btn svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.platform-btn.whatsapp svg { color: #25d366; }
+.platform-btn.teams    svg { color: #6264a7; }
+.platform-btn.zoom     svg { color: #2d8cff; }
+
+/* ── Confirm button ── */
+.booking-footer {
+    padding: 0 20px 20px;
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--blue));
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.18s ease, transform 0.1s ease;
+}
+
+.confirm-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.confirm-btn:not(:disabled):hover {
+    opacity: 0.88;
+}
+
+.confirm-btn:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+/* ── Toast ── */
+.booking-toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--modal-bg);
+    border: 1px solid rgba(34, 197, 94, 0.38);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.38);
+    z-index: 9999;
+    max-width: 320px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation: toastIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+body.theme-light .booking-toast {
+    border-color: rgba(34, 197, 94, 0.55);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
+}
+
+.booking-toast.hiding {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+.toast-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--color-success);
+}
+
+.toast-icon svg { width: 17px; height: 17px; }
+
+.toast-body { flex: 1; min-width: 0; }
+
+.toast-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.toast-detail {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .contact-page .main-content {
+        padding: calc(var(--header-height) + 16px) 16px 40px 16px;
+    }
+
+    .teachers-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .teacher-card {
+        padding: 18px 14px 16px;
+    }
+
+    .teacher-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .teacher-name {
+        font-size: 13px;
+    }
+
+    .booking-toast {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        max-width: none;
+    }
+
+    .booking-modal-content {
+        max-height: 85vh;
+    }
+}
+
+@media (max-width: 400px) {
+    .teachers-grid {
+        grid-template-columns: 1fr;
+    }
+}

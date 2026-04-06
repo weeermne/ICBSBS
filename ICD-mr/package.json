@@ -1,0 +1,17 @@
+{
+  "name": "icd",
+  "version": "1.0.0",
+  "description": "Полнофункциональный веб-портал для управления образовательным процессом с поддержкой мобильных устройств.",
+  "main": "index.js",
+  "scripts": {
+    "lint": "eslint js/",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "eslint": "^10.1.0"
+  }
+}

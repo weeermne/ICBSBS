@@ -1,0 +1,149 @@
+:root {
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+    --accent: #6c4fff;
+    --blue: #3b82f6;
+    --teal: #0ea5e9;
+    --green: #3ddc84;
+    --orange: #ffa751;
+    --white: #ffffff;
+    --dark-blue: #01000f;
+
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+
+    /* MOBILE BREAKPOINT: 768px — keep in sync with sidebar.js MOBILE_BREAKPOINT */
+
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --text-faint: rgba(255, 255, 255, 0.4);
+
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-2: rgba(255, 255, 255, 0.03);
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --surface-panel: rgba(2, 0, 40, 0.8);
+
+    --border: rgba(255, 255, 255, 0.1);
+    --border-faint: rgba(255, 255, 255, 0.05);
+    --border-hover: rgba(255, 255, 255, 0.2);
+
+    --page-bg: linear-gradient(160deg, #010016 0%, #080820 100%);
+
+    --header-bg: rgba(5, 6, 35, 0.65);
+    --header-border: rgba(255, 255, 255, 0.08);
+    --header-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --input-color: #ffffff;
+    --input-placeholder: rgba(255, 255, 255, 0.4);
+    --input-focus-border: rgba(74, 20, 140, 0.6);
+    --input-focus-bg: rgba(255, 255, 255, 0.08);
+    --input-focus-shadow: 0 0 0 3px rgba(74, 20, 140, 0.2);
+
+    --modal-bg: rgba(2, 0, 40, 0.95);
+
+    --header-height: 62px;
+
+    --btn-ghost-bg: rgba(74, 20, 140, 0.3);
+    --btn-ghost-border: rgba(74, 20, 140, 0.5);
+    --btn-ghost-color: var(--purple-light);
+    --btn-ghost-bg-hover: rgba(74, 20, 140, 0.5);
+    --btn-ghost-color-hover: var(--white);
+    --btn-ghost-shadow-hover: 0 8px 20px rgba(74, 20, 140, 0.3);
+
+    --badge-success-bg: rgba(46, 125, 50, 0.25);
+    --badge-success-text: #81c784;
+    --badge-success-border: rgba(46, 125, 50, 0.5);
+    --badge-info-bg: rgba(99, 102, 241, 0.3);
+    --badge-info-text: #64b5f6;
+    --badge-info-border: rgba(99, 102, 241, 0.6);
+    --badge-warning-bg: rgba(245, 124, 0, 0.25);
+    --badge-warning-text: #ffb74d;
+    --badge-warning-border: rgba(245, 124, 0, 0.5);
+    --badge-danger-bg: rgba(239, 68, 68, 0.25);
+    --badge-danger-text: #e57373;
+    --badge-danger-border: rgba(239, 68, 68, 0.5);
+
+    --tag-subject-bg: rgba(74, 20, 140, 0.35);
+    --tag-subject-border: rgba(139, 92, 246, 0.45);
+    --tag-subject-color: #c4b5fd;
+
+    --tag-type-bg: rgba(14, 165, 233, 0.15);
+    --tag-type-border: rgba(14, 165, 233, 0.35);
+    --tag-type-color: #7dd3fc;
+
+    --color-danger-hover: #f87171;
+    --link-color: #5b9bd5;
+    --link-color-hover: #7bb3e8;
+    --tab-label: #ec4899;
+    --btn-login-hover: #283593;
+}
+
+body.theme-light {
+    --text: #0f172a;
+    --text-dim: #475569;
+    --text-muted: rgba(15, 23, 42, 0.6);
+    --text-faint: rgba(15, 23, 42, 0.5);
+
+    --surface: rgba(15, 23, 42, 0.04);
+    --surface-2: rgba(15, 23, 42, 0.02);
+    --surface-hover: rgba(15, 23, 42, 0.07);
+    --surface-panel: #ffffff;
+
+    --border: rgba(15, 23, 42, 0.1);
+    --border-faint: rgba(15, 23, 42, 0.05);
+    --border-hover: rgba(15, 23, 42, 0.18);
+
+    --page-bg: linear-gradient(165deg, #f8fafc 0%, #e2e8f0 45%, #f1f5f9 100%);
+
+    --header-bg: rgba(255, 255, 255, 0.9);
+    --header-border: rgba(15, 23, 42, 0.08);
+    --header-shadow: 0 12px 30px rgba(148, 163, 184, 0.35);
+
+    --input-bg: rgba(226, 232, 240, 0.85);
+    --input-border: rgba(15, 23, 42, 0.12);
+    --input-color: #0f172a;
+    --input-placeholder: rgba(15, 23, 42, 0.5);
+    --input-focus-border: rgba(37, 99, 235, 0.6);
+    --input-focus-bg: #ffffff;
+    --input-focus-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+
+    --modal-bg: #ffffff;
+
+    --btn-ghost-bg: var(--surface);
+    --btn-ghost-border: var(--border);
+    --btn-ghost-color: var(--text-dim);
+    --btn-ghost-bg-hover: var(--surface-hover);
+    --btn-ghost-color-hover: var(--text);
+    --btn-ghost-shadow-hover: none;
+
+    --badge-success-bg: rgba(22, 163, 74, 0.12);
+    --badge-success-text: #166534;
+    --badge-success-border: rgba(22, 163, 74, 0.35);
+    --badge-info-bg: rgba(37, 99, 235, 0.1);
+    --badge-info-text: #1e40af;
+    --badge-info-border: rgba(37, 99, 235, 0.3);
+    --badge-warning-bg: rgba(217, 119, 6, 0.1);
+    --badge-warning-text: #92400e;
+    --badge-warning-border: rgba(217, 119, 6, 0.3);
+    --badge-danger-bg: rgba(220, 38, 38, 0.1);
+    --badge-danger-text: #991b1b;
+    --badge-danger-border: rgba(220, 38, 38, 0.3);
+
+    --tag-subject-bg: rgba(139, 92, 246, 0.08);
+    --tag-subject-border: rgba(139, 92, 246, 0.2);
+    --tag-subject-color: var(--purple);
+
+    --tag-type-bg: rgba(14, 165, 233, 0.08);
+    --tag-type-border: rgba(14, 165, 233, 0.2);
+    --tag-type-color: #0369a1;
+
+    --color-danger-hover: #b91c1c;
+    --link-color: #2563eb;
+    --link-color-hover: #1d4ed8;
+    --tab-label: #db2777;
+    --btn-login-hover: #1d4ed8;
+}
